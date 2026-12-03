@@ -148,7 +148,7 @@ is_macho() {
 is_wrapped() {
     local exe
     exe="$(exe_of "$1")" || return 1
-    [ -f "$(dirname "$exe")/.$(basename "$exe").real" ] && head -c 4096 "$exe" 2>/dev/null | grep -q '^# ai-aligned-chrome launcher'
+    [ -f "$(dirname "$exe")/.$(basename "$exe").real" ] && grep -q '^# ai-aligned-chrome launcher' < <(head -c 4096 "$exe" 2>/dev/null)
 }
 
 # Cheap check that needs no plist parsing, for the watcher's hot loop: an
@@ -159,7 +159,7 @@ looks_wrapped() {
     for f in "$1/Contents/MacOS/".*.real; do
         [ -e "$f" ] || continue
         name="${f##*/.}"; name="${name%.real}"
-        head -c 200 "$1/Contents/MacOS/$name" 2>/dev/null | grep -q '^# ai-aligned-chrome launcher' && return 0
+        grep -q '^# ai-aligned-chrome launcher' < <(head -c 200 "$1/Contents/MacOS/$name" 2>/dev/null) && return 0
     done
     return 1
 }
@@ -193,7 +193,7 @@ wrap_one() {
 
     if is_wrapped "$app"; then
         # Refresh launchers from older versions in place.
-        if head -c 4096 "$exe" | grep -qxF "$MARKER"; then return 2; fi
+        if grep -qxF "$MARKER" < <(head -c 4096 "$exe"); then return 2; fi
         tmp="$(mktemp "$(dirname "$exe")/.aac.XXXXXX")" || return 1
         launcher >"$tmp" && chmod 0755 "$tmp" && mv -f "$tmp" "$exe" || { rm -f "$tmp"; return 1; }
         log "refreshed $app"

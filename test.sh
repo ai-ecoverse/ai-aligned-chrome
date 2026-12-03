@@ -157,7 +157,7 @@ sleep 0.5
 cp "$TMP/fake" "$NEW/Contents/MacOS/Google Chrome for Testing.tmp"
 mv -f "$NEW/Contents/MacOS/Google Chrome for Testing.tmp" "$NEW/Contents/MacOS/Google Chrome for Testing"
 for _ in $(seq 30); do
-    head -c 200 "$NEW/Contents/MacOS/Google Chrome for Testing" | grep -q "ai-aligned-chrome launcher" && break; sleep 0.2
+    grep -q "ai-aligned-chrome launcher" < <(head -c 200 "$NEW/Contents/MacOS/Google Chrome for Testing") && break; sleep 0.2
 done
 kill "$WP" 2>/dev/null; wait "$WP" 2>/dev/null
 has   "watch re-wraps a binary replaced over the launcher" "$(head -3 "$NEW/Contents/MacOS/Google Chrome for Testing")" "# ai-aligned-chrome launcher"
