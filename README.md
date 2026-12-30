@@ -1,5 +1,7 @@
 # ai-aligned-chrome
 
+![A bouncer keeps a queue of browser windows away from a golden key ring, under the name ai-aligned-chrome](https://raw.githubusercontent.com/ai-ecoverse/ai-aligned-chrome/main/docs/hero.webp)
+
 Keeps test browsers out of the macOS login keychain. It wraps every Chrome for
 Testing and Chromium build that Playwright, Puppeteer, slicc-cdp and the like
 download, so a browser launched with a throwaway profile always gets
